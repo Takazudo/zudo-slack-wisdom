@@ -120,7 +120,14 @@ function main() {
 
   const expected = extractExpectedWrangler(binPath);
   if (!expected) {
-    return warnSkip("zfb's wrangler-gate error-string layout changed (extraction miss)");
+    // zfb 9 removed the Wrangler minimum-version gate (and
+    // ZFB_SKIP_WRANGLER_VERSION_CHECK). Adapter preview now packages
+    // Cloudflare Build Output and serves it with Workerd, so there is no
+    // expected wrangler version to extract. The repo still pins wrangler for
+    // its own `wrangler versions upload` / `wrangler deploy` workflows.
+    return warnSkip(
+      "no EXPECTED_WRANGLER_VERSION in the zfb binary (zfb 9 removed the preview gate)",
+    );
   }
 
   // The gate compares the INSTALLED wrangler (`pnpm exec wrangler --version`),

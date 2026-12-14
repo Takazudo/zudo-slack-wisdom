@@ -4,17 +4,18 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=26.13.1"
   },
   "scripts": {
     "prepare": "lefthook install",
-    "dev": "run-p dev:zfb dev:history",
+    "dev": "run-parallel dev:zfb dev:history dev:sources",
     "build": "zfb build",
-    "preview": "zfb preview",
+    "preview": "zfb-adapter-cloudflare package --mode preview && zfb preview",
     "check": "zfb check",
     "dev:zfb": "zfb dev",
     "dev:zfb:network": "zfb dev --host 0.0.0.0",
-    "dev:network": "run-p dev:zfb:network dev:history",
+    "dev:network": "run-parallel dev:zfb:network dev:history dev:sources",
+    "dev:sources": "zudo-doc sources watch",
     "dev:history": "doc-history-server --port 4322 --content-dir src/content/docs --locale ja:src/content/docs-ja",
     "setup:doc-skill": "SKILL_NAME=slack-wisdom bash scripts/setup-doc-skill.sh",
     "setup:doc-skill-silent": "SKILL_NAME=slack-wisdom bash scripts/setup-doc-skill.sh --silent",
@@ -33,22 +34,22 @@
     "b4push": "bash scripts/run-b4push.sh"
   },
   "dependencies": {
-    "@takazudo/zfb": "6.0.1",
-    "@takazudo/zfb-runtime": "6.0.1",
-    "@takazudo/zfb-md-wasm": "6.0.1",
-    "@takazudo/zfb-adapter-cloudflare": "6.0.1",
-    "@takazudo/zudo-doc": "^10.0.0",
+    "@takazudo/zfb": "9.0.3",
+    "@takazudo/zfb-runtime": "9.0.3",
+    "@takazudo/zfb-md-wasm": "9.0.3",
+    "@takazudo/zfb-adapter-cloudflare": "9.0.3",
+    "@takazudo/zudo-doc": "^17.0.1",
     "zod": "^4.3.6",
     "katex": "^0.19.0",
     "diff": "^8.0.3",
     "minisearch": "^7.2.0",
-    "@takazudo/zudo-doc-history-server": "^10.0.0"
+    "@takazudo/zudo-doc-history-server": "^17.0.1"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "pagefind": "^1.4.0",
-    "npm-run-all2": "^7.0.2",
+    "cf": "1.1.0",
     "wrangler": "4.85.0",
     "lefthook": "^1.11.0"
   }

@@ -23,7 +23,7 @@ ALLOWLIST="$ROOT_DIR/.template-drift-allowlist"
 # create-zudo-doc version is derived from the INSTALLED `@takazudo/zudo-doc`
 # version (node_modules, i.e. what the lockfile actually resolved) rather
 # than the package.json range specifier — package.json pins zudo-doc with a
-# caret (`^7.0.0`), so reading the specifier would silently pin the templates
+# caret (`^17.0.1`), so reading the specifier would silently pin the templates
 # to the range's minimum forever, even after a `pnpm up` resolves a newer
 # compatible zudo-doc release. The two packages ship in lockstep (same
 # release train), so this stays correct across future zudo-doc bumps with no
@@ -126,14 +126,14 @@ done < <(find "$BASE_DIR" -type f -print0 | sort -z)
 echo "Checking feature template files..."
 
 # Only check features that were scaffolded for this site (see
-# setup-preset.json `features`). create-zudo-doc 7.x ships template-file
-# feature dirs for: i18n, claudeSkills, tauri, tauriDev — everything else
-# (search, sidebarResizer, docHistory, llmsTxt, claudeResources,
-# skillSymlinker, ...) is package-internal and toggled via the `zudoDoc()`
-# config, with no host files to track here. This site enables i18n
-# (bilingual EN+JA docs) and claudeSkills (the three .claude/skills/zudo-doc-*
-# skills), and neither tauri nor tauriDev. Adding an unscaffolded feature
-# would produce spurious [MISSING IN PROD] errors.
+# setup-preset.json `features`). create-zudo-doc 17.0.1 ships template-file
+# feature dirs for: i18n, claudeSkills, claudeSkillsWriting. Everything else
+# (search, sidebarResizer, docHistory, llmsTxt, docSources, skillSymlinker,
+# ...) is package-internal and toggled via the `zudoDoc()` config, with no
+# host files to track here. This site enables i18n (bilingual EN+JA docs)
+# and claudeSkills (the three .claude/skills/zudo-doc-* skills), not
+# claudeSkillsWriting. Adding an unscaffolded feature would produce spurious
+# [MISSING IN PROD] errors.
 for feature in i18n claudeSkills; do
   feature_dir="$FEATURES_DIR/$feature"
   files_dir="$feature_dir/files"

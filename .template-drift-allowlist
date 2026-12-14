@@ -1,4 +1,4 @@
-# Intentional divergences from published create-zudo-doc@10.0.0.
+# Intentional divergences from published create-zudo-doc@17.0.1.
 # The doc-history feature patch is applied by create-zudo-doc at scaffold time
 # and is not in the static template bytes. All other base/i18n/claudeSkills
 # files match the published scaffold bytes.

@@ -17,9 +17,9 @@ docs, kept up to date at the source:
 
 | Topic | Where to look |
 |-------|------|
-| Spacing, typography, layout tokens | https://zudo-doc.takazudomodular.com/docs/reference/design-system |
-| Component-first methodology | https://zudo-doc.takazudomodular.com/docs/reference/component-first |
-| Color tokens, palette, schemes | https://zudo-doc.takazudomodular.com/docs/reference/color |
+| Spacing, typography, layout tokens | https://zudo-doc.zudolab.dev/docs/reference/design-system |
+| Component-first methodology | https://zudo-doc.zudolab.dev/docs/reference/component-first |
+| Color tokens, palette, schemes | https://zudo-doc.zudolab.dev/docs/reference/color |
 
 For the actual token values in THIS project, the source of truth is local:
 `src/styles/global.css` (the `:root` custom-property override block) plus the
@@ -73,7 +73,7 @@ Within Tier 1, the `base` and `accent` ramps are addressed by a plain numeric in
 Highlight roles are deliberately split across dedicated semantic tokens — do **not** share one token across unrelated highlight UIs.
 
 - `matched-keyword-bg` / `matched-keyword-fg` — background and foreground of the search panel `<mark>` element. Driven by `--color-matched-keyword-bg` / `--color-matched-keyword-fg`; live-editable in the Design Token Panel, if that feature is enabled. This is the single source of truth for "why is this color yellow in the search results" — the panel swatch matches the rendered highlight 1:1.
-- `warning` — drives admonitions (`:::warning`), find-in-page (`.find-match`, `.find-match-active`), and any UI that is semantically a warning. Do **not** reuse it for new UI-chrome highlights.
+- `warning` — drives admonitions (`:::warning`) and any UI that is semantically a warning. Do **not** reuse it for new UI-chrome highlights.
 
 **Rule**: when a new highlight role appears (new kind of mark, new pill, new callout), add a dedicated semantic token rather than bolting it onto `--color-warning` or another existing token. Each visible highlight color should map to exactly one panel swatch.
 
@@ -87,7 +87,7 @@ Any element that navigates (rendered as `<a href>` or behaves as a link) MUST ha
 Precedent to copy the pattern from: every package-owned interactive
 component already follows it (sidebar tree nav, header nav, breadcrumb
 trail, and more, all shipped from `@takazudo/zudo-doc`) — see the live
-showcase at https://zudo-doc.takazudomodular.com for a working reference.
+showcase at https://zudo-doc.zudolab.dev for a working reference.
 Match the same hover/focus pairing in any new component you add under
 `src/components/`, or in a package component you swizzle out via
 `zudo-doc eject <component>`.
