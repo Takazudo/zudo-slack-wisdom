@@ -11,17 +11,17 @@ Documentation site built with [zudo-doc](https://github.com/zudolab/zudo-doc) �
 - **zfb semantic highlighting** — native build-time fenced-code rendering plus lazy `@takazudo/zfb-md-wasm` for HtmlPreview; both emit `hi-*` classes resolved through `--zd-syntax-*` design tokens
 - **@takazudo/zudo-doc** — the package that owns everything: layout, chrome, islands, default CSS design tokens, and (via `packageOwnedRoutes`, on by default) the doc routes themselves
 
-Runtime: Node 24 (`>=24 <25`), matching CI and `@types/node` 24.
+Runtime: Node 26 (`>=26.13.1`), matching CI and `@types/node` 26. zudo-doc 16+ refuses older Node.
 
 ## Commands
 
-- `pnpm dev` — runs the zfb dev server (port 4321) and the doc-history API server (port 4322) concurrently via `run-p` (`pnpm dev:zfb` / `pnpm dev:history` individually)
+- `pnpm dev` — runs the zfb dev server (port 4321), the doc-history API server (port 4322), and `zudo-doc sources watch` concurrently via `run-parallel` (`pnpm dev:zfb` / `pnpm dev:history` / `pnpm dev:sources` individually)
 - `pnpm dev:network` — same, but zfb binds `--host 0.0.0.0` for LAN access (`pnpm dev:zfb:network` individually); the doc-history server stays loopback-only and LAN clients reach it through zfb's `/doc-history/*` dev proxy
 - **Trusted networks only:** this also serves your git doc-history — including UNPUBLISHED local commits — to anyone on the LAN via the `/doc-history/*` proxy
-- `run-p` swallows trailing args, so other zfb flags don't forward through `pnpm dev` — pass them directly instead: `pnpm run dev:zfb -- <flags>`
+- `run-parallel` does not forward trailing args. Pass zfb flags on the zfb script: `pnpm run dev:zfb -- <flags>`
 - `pnpm build` — static HTML export to `dist/`
 - `pnpm check` — TypeScript type checking
-- `pnpm preview` — serve the built `dist/`
+- `pnpm preview` — package the built `dist/` as Cloudflare Build Output and serve it with Workerd (`zfb preview`). Run `pnpm build` first.
 - `pnpm b4push` — full local quality gate before pushing (see `scripts/run-b4push.sh`): mdx format check, template drift check, pin parity check, wrangler pin check, `pnpm check`, `pnpm build`, HTML validation, link check
 - `pnpm format:md` / `pnpm format:md:check` — format (or check formatting of) `.md`/`.mdx` files under `src/content/`
 - `pnpm check:pin-parity` — verify the `@takazudo/zfb*` package group stays on one exact version (`scripts/check-pin-parity.mjs`)
@@ -133,7 +133,7 @@ Admonitions (above), tabbed content (`<Tabs>` / `<TabItem>`, `<CodeGroup>`), and
 
 **Bilingual rule**: every content PR that adds or changes a doc page carries **both** the English (`docs/`) and Japanese (`docs-ja/`) versions of that page. Code blocks, Mermaid diagrams, and any other non-prose content must be **byte-identical** between the two languages — only the surrounding prose is translated. If a Japanese version doesn't exist yet, create it in the same PR.
 
-**Exception**: pages with `generated: true` in frontmatter (the `claude/`, `claude-md/`, `claude-skills/` auto-generated categories — see "Doc Skill" below and `claudeResources` in "Enabled Features") do not require a Japanese translation; they're regenerated on every build and are EN-only by design.
+**Exception**: pages with `generated: true` in frontmatter (the `claude/` tree published by the `docSources` `claude-code` preset — see "Doc Skill" below and "Enabled Features") do not require a Japanese translation; they're regenerated on every build and are EN-only by design. `defaultLocaleOnlyPrefixes` includes `/docs/claude/`.
 
 ## Content Categories
 
@@ -147,9 +147,9 @@ Top-level directories under `src/content/docs/`, mapped to header nav entries vi
 - `lists/` — Slack Lists API (the deep, research-backed section per the epic)
 - `data-surfaces/` — Data surface patterns
 
-Auto-generated directories (no header nav entry, managed by the `claudeResources` build integration — see "Doc Skill" below):
+Auto-generated directory (header nav entry `Claude`, managed by the `docSources` `claude-code` preset — see "Doc Skill" below):
 
-- `claude/`, `claude-md/`, `claude-skills/` — regenerated on every `pnpm build`; do not hand-edit
+- `claude/` — regenerated on every `pnpm build` from `.claude/` and `CLAUDE.md`; do not hand-edit. Gitignored.
 
 ## Content Creation Workflow
 
@@ -172,13 +172,13 @@ Auto-generated directories (no header nav entry, managed by the `claudeResources
 
 ## Doc Skill
 
-`pnpm setup:doc-skill` (`scripts/setup-doc-skill.sh`) generates the `slack-wisdom` skill from this site's built docs and symlinks it into the user-scope skills directory (`~/.claude/skills/` and/or `~/.codex/skills/`). The skill name is overridden to `slack-wisdom` via the `SKILL_NAME` env var in the `setup:doc-skill*` package.json scripts (the script would otherwise derive `zudo-slack-wisdom` from the package name). The generated `.claude/skills/slack-wisdom/` / `.codex/skills/slack-wisdom/` directories are gitignored — do not track or hand-edit them; re-run `pnpm setup:doc-skill` to refresh. The `src/content/docs/claude*/` pages consumed by that skill are written by the `claudeResources` build integration on every `pnpm build`; edit the site's `.claude/` sources (`CLAUDE.md`, skills, commands, agents), not those generated pages, to change their content.
+`pnpm setup:doc-skill` (`scripts/setup-doc-skill.sh`) generates the `slack-wisdom` skill from this site's built docs and symlinks it into the user-scope skills directory (`~/.claude/skills/` and/or `~/.codex/skills/`). The skill name is overridden to `slack-wisdom` via the `SKILL_NAME` env var in the `setup:doc-skill*` package.json scripts (the script would otherwise derive `zudo-slack-wisdom` from the package name). The generated `.claude/skills/slack-wisdom/` / `.codex/skills/slack-wisdom/` directories are gitignored — do not track or hand-edit them; re-run `pnpm setup:doc-skill` to refresh. The `src/content/docs/claude/` pages consumed by that skill are written by the `docSources` `claude-code` preset on every `pnpm build`; edit the site's `.claude/` sources (`CLAUDE.md`, skills, commands, agents), not those generated pages, to change their content.
 
 ## Enabled Features
 
 - **search** — Full-text search via Pagefind
 - **i18n** — English + Japanese bilingual content (see above)
-- **claudeResources** — Auto-generated docs for Claude Code resources (`.claude/` → `src/content/docs/claude*`)
+- **docSources** — Auto-generated docs for Claude Code resources (`.claude/` and `CLAUDE.md` → `src/content/docs/claude/`)
 - **claudeSkills** — Seeds the `.claude/skills/zudo-doc-*` helper skills (version-bump, design-system, translate)
 - **skillSymlinker** — Powers `pnpm setup:doc-skill` (see "Doc Skill" above)
 - **sidebarResizer** — Draggable sidebar width

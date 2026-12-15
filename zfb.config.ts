@@ -5,7 +5,10 @@ export default defineConfig(
   zudoDoc({
     siteName: "zudo-slack-wisdom",
     siteDescription: "Slack developer knowledge base with a Cloudflare Worker backend editorial stance, for me and AI agents",
-    themePack: "observatory",
+    // themePack omitted on purpose. On a light/dark site an omitted pack
+    // resolves to Graphite, the current scaffold default. Classic is the
+    // explicit slug "classic". "default" is only an alias of Graphite, and
+    // listing it beside "graphite" fails the build.
     // Must be explicit: zudo-doc defaults `logo` to "auto", which silently
     // renders a generated mark seeded by siteName instead of this site's own.
     // The asset is a flat fill:#fff silhouette by design — it is consumed as a
@@ -56,15 +59,10 @@ export default defineConfig(
     imageEnlarge: true,
     dynamicPageTransition: true,
     docHistory: true,
-    claudeResources: {
-      claudeDir: ".claude",
-    },
-    defaultLocaleOnlyPrefixes: [
-      "/docs/claude-md/",
-      "/docs/claude-skills/",
-      "/docs/claude-agents/",
-      "/docs/claude-commands/",
+    docSources: [
+      { id: "claude", preset: "claude-code", root: ".claude" },
     ],
+    defaultLocaleOnlyPrefixes: ["/docs/claude/"],
     footer: {
       links: [],
       copyright: `Copyright © ${new Date().getFullYear()} <a href="https://x.com/Takazudo">Takazudo</a>. Built with <a href="https://zudo-doc.takazudomodular.com/">zudo-doc</a>. Enjoy synth on <a href="https://takazudomodular.com/">Takazudo Modular</a>.`,
@@ -109,6 +107,7 @@ export default defineConfig(
         label: "Claude",
         path: "/docs/claude",
         categoryMatch: "claude",
+        versioned: false,
       },
     ],
     headerRightItems: [
