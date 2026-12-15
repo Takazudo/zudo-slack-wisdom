@@ -14,8 +14,8 @@ export default defineConfig(
     // The asset is a flat fill:#fff silhouette by design — it is consumed as a
     // `bg-fg` CSS mask (its own colors are discarded), not painted directly.
     logo: "/img/logo.svg",
-    // siteUrl host MUST match the wrangler.toml custom-domain route (added in
-    // the deploy-config sub-issue).
+    // siteUrl host MUST match the production custom domain in
+    // cloudflare.config.ts.
     siteUrl: "https://zudo-slack-wisdom.takazudomodular.com",
     locales: {
       ja: {
@@ -49,7 +49,7 @@ export default defineConfig(
     },
     // Cloudflare Workers adapter — required so `pnpm build` emits
     // dist/_worker.js; the default is a pure static build that would break
-    // `wrangler deploy`.
+    // `cf deploy`.
     adapter: "@takazudo/zfb-adapter-cloudflare",
     llmsTxt: true,
     cjkFriendly: true,
