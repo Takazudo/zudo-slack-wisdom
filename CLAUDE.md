@@ -193,5 +193,5 @@ Auto-generated directory (header nav entry `Claude`, managed by the `docSources`
 ## Hosting & CI/CD
 
 - **Hosting**: Cloudflare Workers static assets (adapter: `@takazudo/zfb-adapter-cloudflare`), served at `https://zudo-slack-wisdom.takazudomodular.com`
-- **Deploy config, PR preview checks, and the production deploy workflow** are set up by a separate sub-issue (deploy config: `wrangler.toml`, `main-deploy.yml`, `pr-checks.yml`) — not part of this quality-gates task
+- **Deploy config, PR preview checks, and the production deploy workflow** are set up by a separate sub-issue (deploy config: `cloudflare.config.ts`, `main-deploy.yml`, `pr-checks.yml`) — not part of this quality-gates task
 - **Secrets** (GitHub Actions): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `IFTTT_PROD_NOTIFY` (optional — production-deploy notification)
