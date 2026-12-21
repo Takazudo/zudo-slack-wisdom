@@ -11,7 +11,7 @@ Documentation site built with [zudo-doc](https://github.com/zudolab/zudo-doc) �
 - **zfb semantic highlighting** — native build-time fenced-code rendering plus lazy `@takazudo/zfb-md-wasm` for HtmlPreview; both emit `hi-*` classes resolved through `--zd-syntax-*` design tokens
 - **@takazudo/zudo-doc** — the package that owns everything: layout, chrome, islands, default CSS design tokens, and (via `packageOwnedRoutes`, on by default) the doc routes themselves
 
-Runtime: Node 26 (`>=26.13.1`), matching CI and `@types/node` 26. zudo-doc 16+ refuses older Node.
+Runtime: Node 26 (`>=26.15.0`), matching CI and `@types/node` 26. zudo-doc 17.0.2+ refuses older Node.
 
 ## Commands
 
