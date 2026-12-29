@@ -34,16 +34,16 @@
     "b4push": "bash scripts/run-b4push.sh"
   },
   "dependencies": {
-    "@takazudo/zfb": "10.0.1",
-    "@takazudo/zfb-runtime": "10.0.1",
-    "@takazudo/zfb-md-wasm": "10.0.1",
-    "@takazudo/zfb-adapter-cloudflare": "10.0.1",
-    "@takazudo/zudo-doc": "^19.1.1",
-    "zod": "^4.3.6",
+    "@takazudo/zfb": "10.2.1",
+    "@takazudo/zfb-runtime": "10.2.1",
+    "@takazudo/zfb-md-wasm": "10.2.1",
+    "@takazudo/zfb-adapter-cloudflare": "10.2.1",
+    "@takazudo/zudo-doc": "^19.3.2",
+    "zod": "^4.6.7",
     "katex": "^0.19.0",
     "diff": "^8.0.3",
     "minisearch": "^7.2.0",
-    "@takazudo/zudo-doc-history-server": "^19.1.1"
+    "@takazudo/zudo-doc-history-server": "^19.3.2"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

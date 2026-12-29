@@ -3,6 +3,7 @@ import { zudoDoc } from "@takazudo/zudo-doc/config";
 
 export default defineConfig(
   zudoDoc({
+    chromeBindingsModule: "./src/chrome-bindings.tsx",
     siteName: "zudo-slack-wisdom",
     siteDescription: "Slack developer knowledge base with a Cloudflare Worker backend editorial stance, for me and AI agents",
     // themePack omitted on purpose. On a light/dark site an omitted pack
